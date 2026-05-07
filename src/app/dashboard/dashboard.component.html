@@ -1,0 +1,39 @@
+<div class="container-fluid p-5 bg-dark min-vh-100">
+  <div class="mx-auto" style="max-width: 1600px;">
+    <h1 class="display-1 fw-bold mb-5 text-white text-center">OEE DASHBOARD</h1>
+    
+    <!-- Main OEE Card -->
+    <div class="row mb-5 justify-content-center">
+      <div class="col-12 col-lg-10">
+        <div class="oee-main-card" [style.border-color]="oee().color">
+          <div class="oee-label">{{ oee().label }}</div>
+          <div class="oee-value" [style.color]="oee().color">{{ oee().value }}%</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Metric Cards -->
+    <div class="row justify-content-center">
+      <div class="col-12 col-md-6 col-lg-4 mb-4">
+        <div class="oee-card" [style.border-color]="availability().color">
+          <div class="oee-label">{{ availability().label }}</div>
+          <div class="oee-value" [style.color]="availability().color">{{ availability().value }}%</div>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-6 col-lg-4 mb-4">
+        <div class="oee-card" [style.border-color]="performance().color">
+          <div class="oee-label">{{ performance().label }}</div>
+          <div class="oee-value" [style.color]="performance().color">{{ performance().value }}%</div>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-6 col-lg-4 mb-4">
+        <div class="oee-card" [style.border-color]="quality().color">
+          <div class="oee-label">{{ quality().label }}</div>
+          <div class="oee-value" [style.color]="quality().color">{{ quality().value }}%</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

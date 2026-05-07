@@ -4,32 +4,41 @@
   "cli": {
     "packageManager": "npm"
   },
-  "newProjectRoot": "projects",
   "projects": {
     "abece-tv": {
       "projectType": "application",
-      "schematics": {},
       "root": "",
       "sourceRoot": "src",
       "prefix": "app",
       "architect": {
         "build": {
-          "builder": "@angular/build:application",
+          "builder": "@angular-devkit/build-angular:browser",
           "options": {
-            "browser": "src/main.ts",
+            "outputPath": "dist/abece-tv",
+            "index": "src/index.html",
+            "main": "src/main.ts",
+            "polyfills": ["src/polyfills.ts"],
             "tsConfig": "tsconfig.app.json",
             "assets": [
               {
                 "glob": "**/*",
-                "input": "public"
+                "input": "public",
+                "output": "/"
               }
             ],
             "styles": [
-              "src/styles.css"
+              "src/styles.css",
+              "node_modules/bootstrap/dist/css/bootstrap.min.css"
+            ],
+            "allowedCommonJsDependencies": [
+              "@siemens/simatic-s7-webserver-api",
+              "https-browserify"
             ]
           },
           "configurations": {
             "production": {
+              "outputPath": "dist/abece-tv",
+              "deleteOutputPath": false,
               "budgets": [
                 {
                   "type": "initial",
@@ -53,19 +62,12 @@
           "defaultConfiguration": "production"
         },
         "serve": {
-          "builder": "@angular/build:dev-server",
+          "builder": "@angular-devkit/build-angular:dev-server",
           "configurations": {
-            "production": {
-              "buildTarget": "abece-tv:build:production"
-            },
-            "development": {
-              "buildTarget": "abece-tv:build:development"
-            }
+            "production": { "buildTarget": "abece-tv:build:production" },
+            "development": { "buildTarget": "abece-tv:build:development" }
           },
           "defaultConfiguration": "development"
-        },
-        "test": {
-          "builder": "@angular/build:unit-test"
         }
       }
     }

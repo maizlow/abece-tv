@@ -1,0 +1,7 @@
+{
+  "plcIp": "192.168.11.10",
+  "username": "webuser",
+  "password": "Abece292300!",
+  "max_auth_retries": 3,
+  "auth_retry_delay": 10000
+}

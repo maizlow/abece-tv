@@ -1,1 +1,129 @@
-/* You can add global styles to this file, and also import other style files */
+/* ============================================= */
+/*   PURE DARK MODE + BOOTSTRAP - 65" DISPLAY   */
+/* ============================================= */
+
+@import 'bootstrap/dist/css/bootstrap.min.css';
+
+:root {
+  --bg: #0a0a0a;
+  --fg: #ffffff;
+  --accent: #00ddff;
+  --green: #00ff88;
+  --red: #ff4444;
+  --gray: #1f1f1f;
+}
+
+/* Force dark background everywhere */
+html, body, .container-fluid, .container {
+  background: var(--bg) !important;
+  color: var(--fg) !important;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-size: 48px;
+  overflow: hidden;
+}
+
+/* Headings */
+h1 { 
+  font-size: 90px !important; 
+  font-weight: bold; 
+  color: var(--fg) !important; 
+  margin-bottom: 30px;
+}
+h2 { font-size: 70px; color: var(--accent); }
+
+/* Bootstrap Table Overrides */
+.table {
+  --bs-table-bg: var(--gray);
+  --bs-table-color: var(--fg);
+  --bs-table-border-color: #333;
+}
+
+.table td {
+  padding: 10px 10px;
+  border-bottom: 4px solid #333;
+}
+
+/* Buttons */
+.btn {
+  font-size: 55px;
+  padding: 25px 50px;
+  border-radius: 10px;
+}
+
+/* Alerts */
+.alert {
+  font-size: 58px;
+  padding: 35px;
+  border-radius: 12px;
+}
+
+/* Status Colors */
+.text-success { color: var(--green) !important; }
+.text-danger  { color: var(--red) !important; }
+.text-info    { color: var(--fg) !important; }
+
+/* Utility */
+.fs-1 { font-size: 70px !important; }
+.fs-2 { font-size: 60px !important; }
+.p-5 { padding: 5rem !important; }
+.text-center { text-align: center; }
+
+/* Alarms */
+.table .alarm-text {
+  font-size: 150px;
+  font-weight: bold;
+  color: var(--fg);
+}
+
+/* Flashing Border Animation */
+@keyframes flash-border {
+  0% { border: 35px solid #0066ff; }
+  50% { border: 35px solid #ffffff; }
+  100% { border: 35px solid #0066ff; }
+}
+
+.alarm-flash-border {
+  animation: flash-border 1s infinite;
+}
+
+/* OEE Dashboard Cards */
+.oee-main-card {
+  background: rgba(31, 31, 31, 0.8);
+  border: 8px solid #00ff88;
+  border-radius: 20px;
+  padding: 60px 40px;
+  text-align: center;
+  box-shadow: 0 0 30px rgba(0, 255, 136, 0.3);
+}
+
+.oee-card {
+  background: rgba(31, 31, 31, 0.8);
+  border: 6px solid #00ff88;
+  border-radius: 15px;
+  padding: 40px 20px;
+  text-align: center;
+  box-shadow: 0 0 20px rgba(0, 255, 136, 0.2);
+  transition: all 0.3s ease;
+}
+
+.oee-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 40px rgba(0, 255, 136, 0.4);
+}
+
+.oee-label {
+  font-size: 48px;
+  font-weight: bold;
+  color: #ffffff;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.oee-value {
+  font-size: 120px;
+  font-weight: bold;
+  text-shadow: 0 0 20px currentColor;
+}
