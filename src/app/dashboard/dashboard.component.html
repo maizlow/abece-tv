@@ -1,39 +1,54 @@
-<div class="container-fluid p-5 bg-dark min-vh-100">
-  <div class="mx-auto" style="max-width: 1600px;">
-    <h1 class="display-1 fw-bold mb-5 text-white text-center">OEE DASHBOARD</h1>
-    
-    <!-- Main OEE Card -->
-    <div class="row mb-5 justify-content-center">
-      <div class="col-12 col-lg-10">
+<div class="container-fluid p-4 bg-dark min-vh-100">
+  <div class="mx-auto" style="max-width: 3500px;">
+    <h1 class="display-1 fw-bold mb-4 text-white text-center">OEE DASHBOARD</h1>
+
+    <!-- Main OEE Card and Metric Cards in a wider layout -->
+    <div class="row mb-4 justify-content-center align-items-center">
+      <div class="col-12 col-md-6 col-lg-4 mb-3">
         <div class="oee-main-card" [style.border-color]="oee().color">
-          <div class="oee-label">{{ oee().label }}</div>
-          <div class="oee-value" [style.color]="oee().color">{{ oee().value }}%</div>
+          <div class="oee-label" style="font-size: 2.5rem;">{{ oee().label }}</div>
+          <div class="oee-value" [style.color]="oee().color" style="font-size: 5rem;">{{ oee().value }}%</div>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-6 col-lg-2 mb-3">
+        <div class="oee-card" [style.border-color]="availability().color">
+          <div class="oee-label" style="font-size: 1.8rem;">{{ availability().label }}</div>
+          <div class="oee-value" [style.color]="availability().color" style="font-size: 3.5rem;">{{ availability().value }}%</div>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-6 col-lg-2 mb-3">
+        <div class="oee-card" [style.border-color]="performance().color">
+          <div class="oee-label" style="font-size: 1.8rem;">{{ performance().label }}</div>
+          <div class="oee-value" [style.color]="performance().color" style="font-size: 3.5rem;">{{ performance().value }}%</div>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-6 col-lg-2 mb-3">
+        <div class="oee-card" [style.border-color]="quality().color">
+          <div class="oee-label" style="font-size: 1.8rem;">{{ quality().label }}</div>
+          <div class="oee-value" [style.color]="quality().color" style="font-size: 3.5rem;">{{ quality().value }}%</div>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-6 col-lg-2 mb-3">
+        <div class="oee-card" [style.border-color]="production().color">
+          <div class="oee-label" style="font-size: 1.8rem;">{{ production().label }}</div>
+          <div class="oee-value" [style.color]="production().color" style="font-size: 2.2rem;">{{ production().current }} / {{ production().target }} Tiles</div>
         </div>
       </div>
     </div>
 
-    <!-- Metric Cards -->
+    <!-- Throughput Card (wider to balance the layout) -->
     <div class="row justify-content-center">
-      <div class="col-12 col-md-6 col-lg-4 mb-4">
-        <div class="oee-card" [style.border-color]="availability().color">
-          <div class="oee-label">{{ availability().label }}</div>
-          <div class="oee-value" [style.color]="availability().color">{{ availability().value }}%</div>
-        </div>
-      </div>
-
-      <div class="col-12 col-md-6 col-lg-4 mb-4">
-        <div class="oee-card" [style.border-color]="performance().color">
-          <div class="oee-label">{{ performance().label }}</div>
-          <div class="oee-value" [style.color]="performance().color">{{ performance().value }}%</div>
-        </div>
-      </div>
-
-      <div class="col-12 col-md-6 col-lg-4 mb-4">
-        <div class="oee-card" [style.border-color]="quality().color">
-          <div class="oee-label">{{ quality().label }}</div>
-          <div class="oee-value" [style.color]="quality().color">{{ quality().value }}%</div>
+      <div class="col-12 col-md-8 col-lg-4 mb-3">
+        <div class="oee-card" [style.border-color]="throughput().color">
+          <div class="oee-label" style="font-size: 1.8rem;">{{ throughput().label }}</div>
+          <div class="oee-value" [style.color]="throughput().color" style="font-size: 3.5rem;">{{ throughput().value }} TPM</div>
         </div>
       </div>
     </div>
   </div>
 </div>
+
