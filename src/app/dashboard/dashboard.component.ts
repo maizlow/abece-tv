@@ -8,6 +8,19 @@ interface OEEMetric {
   color: string;
 }
 
+interface ProductionMetric {
+  label: string;
+  current: number;
+  target: number;
+  color: string;
+}
+
+interface ThroughputMetric {
+  label: string;
+  value: number;
+  color: string;
+}
+
 @Component({
   selector: 'app-dashboard',
   standalone: true,
@@ -20,10 +33,8 @@ export class DashboardComponent implements OnInit {
   performance = signal<OEEMetric>({ label: 'Performance', value: 0, color: '' });
   quality = signal<OEEMetric>({ label: 'Quality', value: 0, color: '' });
   
-  currentProduction = signal<number>(0);
-  targetProduction = signal<number>(0);
-  tpm = signal<number>(0);
-
+  production = signal<ProductionMetric>({ label: 'Production', current: 0, target: 0, color: '' });
+  throughput = signal<ThroughputMetric>({ label: 'Throughput', value: 0, color: '' });
   constructor(private currentScreenService: CurrentScreenService) {}
 
   async ngOnInit() {
@@ -41,6 +52,15 @@ export class DashboardComponent implements OnInit {
     this.performance.set({ label: 'Performance', value: performance, color: this.getColor(performance) });
     this.quality.set({ label: 'Quality', value: quality, color: this.getColor(quality) });
     this.oee.set({ label: 'Overall OEE', value: oee, color: this.getColor(oee) });
+
+    // Generate fake production and throughput data
+    const currentProduction = Math.floor(Math.random() * 500) + 1000; // 1000-1500 tiles
+    const targetProduction = 2000; // Fixed target of 2000 tiles
+    const tpm = Math.floor(Math.random() * 5) + 118; // 118-123 TPM
+    const productionPercentage = Math.round((currentProduction / targetProduction) * 100);
+
+    this.production.set({ label: 'Production', current: currentProduction, target: targetProduction, color: this.getColor(productionPercentage) });
+    this.throughput.set({ label: 'Throughput', value: tpm, color: this.getColor(tpm > 120 ? tpm : 120 - tpm) });
   }
 
   private getColor(value: number): string {
